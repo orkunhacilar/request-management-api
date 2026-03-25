@@ -1,17 +1,115 @@
 # Request Management API
 
-A RESTful API for managing requests, built with **.NET 8**, **EF Core**, and **SQLite**. Supports creating, listing, filtering, updating status, and deleting requests — with business rule enforcement and full Swagger UI.
+## TR
+
+Basit bir talep yönetim API'si. .NET 8, EF Core ve SQLite kullanılarak yazıldı.
+
+### Başlamadan önce
+
+Projeyi kendi bilgisayarınıza çektikten sonra VS Code'da açmak için şunların kurulu olması gerekiyor:
+- [.NET 8 SDK](https://dotnet.microsoft.com/download/dotnet/8.0)
+- VS Code C# eklentisi (C# Dev Kit)
+
+Bunlar yoksa proje açılmaz.
+
+### Çalıştırmak için
+
+```bash
+dotnet run --project RequestManagement.API veya run kısmından f5 (start debugging ile swagger açabilirsiniz. )
+```
+
+Uygulama ilk çalıştığında SQLite veritabanı otomatik oluşur, 30 örnek kayıt eklenir. Başka bir şey yapmana gerek yok.
+
+### Proje yapısı
+
+- **Controllers/RequestsController.cs** — Tüm endpoint'ler burada. GET, POST, PUT, DELETE işlemleri buradan yönetiliyor.
+- **Services/RequestService.cs** — Tüm iş mantığı burada. Controller endpoint'e istek gelince burası çalışıyor, DB işlemleri burada yapılıyor.
+- **Entities/Request.cs** — En çok kullandığımız ana yapı bu. DB'deki Requests tablosunu temsil ediyor.
+- **DTOs/** — Endpoint'lerin aldığı ve döndürdüğü modeller burada. Girdi validasyonu da burada tanımlı.
+- **Enums/Priority.cs ve RequestStatus.cs** — Öncelik ve durum değerlerini burada tanımladık. (Low/Medium/High ve Open/InProgress/Completed/Cancelled)
+- **Data/AppDbContext.cs** — EF Core'un DB bağlantısı ve tablo yapısı burada kuruluyor.
+- **Middleware/ExceptionHandlingMiddleware.cs** — Merkezi hata yönetimi. Her endpoint'e ayrı try/catch yazmak yerine burası hallediyor.
+
+### Neden SQLite?
+
+Başka birinin projeyi çekip hızlıca test edebilmesi için SQLite tercih ettim. Herhangi bir DB kurulumu gerekmiyor, veritabanı dosyası kendi bilgisayarında otomatik oluşuyor.
+
+### Testler
+
+```bash
+dotnet test
+```
+
+`RequestManagement.Tests` klasöründe unit testler var. 26 test yazıldı, hepsi geçiyor.
+
+### Swagger
+
+Uygulama ayağa kaldırınca şu adresten tüm endpoint'leri test edebilirsiniz:
+```
+http://localhost:5000
+```
+
+---
+
+## EN
+
+A simple request management API built with .NET 8, EF Core and SQLite.
+
+### Prerequisites
+
+After cloning the project, you need the following installed to run it in VS Code:
+- [.NET 8 SDK](https://dotnet.microsoft.com/download/dotnet/8.0)
+- VS Code C# extension (C# Dev Kit)
+
+Without these, the project won't run.
+
+### How to run
+
+```bash
+dotnet run --project RequestManagement.API
+```
+
+On first run, the SQLite database is created automatically and seeded with 30 sample records. No extra setup needed.
+
+### Project structure
+
+- **Controllers/RequestsController.cs** — All endpoints live here. Handles GET, POST, PUT, DELETE.
+- **Services/RequestService.cs** — All business logic is here. When a request hits an endpoint, this is what does the actual work and talks to the DB.
+- **Entities/Request.cs** — The main model we use everywhere. Represents the Requests table in the database.
+- **DTOs/** — Input/output models for the endpoints. Input validation is also defined here.
+- **Enums/Priority.cs and RequestStatus.cs** — Priority and status values defined here. (Low/Medium/High and Open/InProgress/Completed/Cancelled)
+- **Data/AppDbContext.cs** — EF Core DB connection and table configuration.
+- **Middleware/ExceptionHandlingMiddleware.cs** — Centralized error handling. Instead of try/catch in every endpoint, this handles it all in one place.
+
+### Why SQLite?
+
+We used SQLite so anyone can clone the project and test it immediately. No database installation required — the DB file is created automatically on their machine.
+
+### Tests
+
+```bash
+dotnet test
+```
+
+Unit tests are in the `RequestManagement.Tests` folder. 26 tests written, all passing.
+
+### Swagger
+
+Once the app is running, you can test all endpoints at:
+```
+http://localhost:5000
+```
 
 ---
 
 ## Tech Stack
 
-| Layer | Technology |
+| | |
 |---|---|
 | Framework | ASP.NET Core 8 Web API |
 | ORM | Entity Framework Core 8 |
-| Database | SQLite (file-based, zero setup) |
-| API Docs | Swagger / OpenAPI (Swashbuckle) |
+| Database | SQLite |
+| API Docs | Swagger / OpenAPI |
 | Testing | xUnit + Moq + EF Core InMemory |
 
 ---
