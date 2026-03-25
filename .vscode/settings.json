@@ -1,0 +1,8 @@
+// EN: Workspace-specific VS Code settings. Here it allows Copilot to auto-approve certain terminal commands without asking for confirmation.
+// TR: Bu workspace'e özgü VS Code ayarları. Copilot'un belirli terminal komutlarını onay sormadan otomatik olarak çalıştırmasına izin verir.
+{
+    "chat.tools.terminal.autoApprove": {
+        "dotnet nuget": true,
+        "dotnet build": true
+    }
+}

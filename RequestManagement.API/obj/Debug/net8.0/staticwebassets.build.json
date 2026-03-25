@@ -1,0 +1,11 @@
+{
+  "Version": 1,
+  "Hash": "oPM36L5hkAbGs3mkGqbLpKDDHLhC7/zjLqWUJVg5qSQ=",
+  "Source": "RequestManagement.API",
+  "BasePath": "_content/RequestManagement.API",
+  "Mode": "Default",
+  "ManifestType": "Build",
+  "ReferencedProjectsConfiguration": [],
+  "DiscoveryPatterns": [],
+  "Assets": []
+}

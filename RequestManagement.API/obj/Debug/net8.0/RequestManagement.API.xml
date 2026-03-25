@@ -1,0 +1,85 @@
+<?xml version="1.0"?>
+<doc>
+    <assembly>
+        <name>RequestManagement.API</name>
+    </assembly>
+    <members>
+        <member name="T:RequestManagement.API.Controllers.RequestsController">
+            <summary>
+            Controller for request management operations.
+            </summary>
+        </member>
+        <member name="M:RequestManagement.API.Controllers.RequestsController.Create(RequestManagement.API.DTOs.CreateRequestDto)">
+            <summary>Creates a new request.</summary>
+            <param name="dto">Request details</param>
+            <returns>The created request</returns>
+        </member>
+        <member name="M:RequestManagement.API.Controllers.RequestsController.GetAll(RequestManagement.API.Filters.RequestFilterDto)">
+            <summary>
+            Returns a filtered and paginated list of requests.
+            </summary>
+            <param name="filter">
+            Optional filters: status, priority, requesterName.
+            Pagination: pageNumber (default: 1), pageSize (default: 10, max: 100).
+            </param>
+            <returns>Paginated request list</returns>
+        </member>
+        <member name="M:RequestManagement.API.Controllers.RequestsController.GetById(System.Int32)">
+            <summary>Returns the request with the specified ID.</summary>
+            <param name="id">Request ID</param>
+            <returns>Request detail</returns>
+        </member>
+        <member name="M:RequestManagement.API.Controllers.RequestsController.UpdateStatus(System.Int32,RequestManagement.API.DTOs.UpdateStatusDto)">
+            <summary>
+            Updates the status of a request.
+            </summary>
+            <remarks>
+            Business rules:
+            - Completed → Open transition is not allowed.
+            - Cancelled → Completed transition is not allowed.
+            </remarks>
+            <param name="id">Request ID</param>
+            <param name="dto">New status</param>
+            <returns>Updated request</returns>
+        </member>
+        <member name="M:RequestManagement.API.Controllers.RequestsController.Delete(System.Int32)">
+            <summary>Deletes the request with the specified ID.</summary>
+            <param name="id">Request ID</param>
+        </member>
+        <member name="P:RequestManagement.API.DTOs.CreateRequestDto.Title">
+            <summary>Request title. Cannot be empty.</summary>
+        </member>
+        <member name="P:RequestManagement.API.DTOs.CreateRequestDto.Description">
+            <summary>Request description. Maximum 500 characters.</summary>
+        </member>
+        <member name="P:RequestManagement.API.DTOs.CreateRequestDto.RequesterName">
+            <summary>Name of the person submitting the request.</summary>
+        </member>
+        <member name="P:RequestManagement.API.DTOs.CreateRequestDto.Priority">
+            <summary>Priority level: Low, Medium or High.</summary>
+        </member>
+        <member name="P:RequestManagement.API.DTOs.UpdateStatusDto.Status">
+            <summary>New status: Open, InProgress, Completed or Cancelled.</summary>
+        </member>
+        <member name="T:RequestManagement.API.Exceptions.BusinessRuleException">
+            <summary>
+            Thrown when an application business rule is violated (HTTP 422).
+            </summary>
+        </member>
+        <member name="P:RequestManagement.API.Filters.RequestFilterDto.Status">
+            <summary>Filter by status: Open, InProgress, Completed, Cancelled</summary>
+        </member>
+        <member name="P:RequestManagement.API.Filters.RequestFilterDto.Priority">
+            <summary>Filter by priority: Low, Medium, High</summary>
+        </member>
+        <member name="P:RequestManagement.API.Filters.RequestFilterDto.RequesterName">
+            <summary>Filter by requester name (partial match)</summary>
+        </member>
+        <member name="P:RequestManagement.API.Filters.RequestFilterDto.PageNumber">
+            <summary>Page number (starts at 1)</summary>
+        </member>
+        <member name="P:RequestManagement.API.Filters.RequestFilterDto.PageSize">
+            <summary>Number of records per page (1-100)</summary>
+        </member>
+    </members>
+</doc>

@@ -1,0 +1,24 @@
+// EN: Defines how VS Code runs the app when F5 is pressed. Specifies the .dll to execute, environment variables, and which task to run first.
+// TR: F5'e basıldığında VS Code'un uygulamayı nasıl çalıştıracağını tanımlar. Çalıştırılacak .dll'i, ortam değişkenlerini ve önce hangi görevin tetikleneceğini belirtir.
+{
+  "version": "0.2.0",
+  "configurations": [
+    {
+      "name": "Launch API",
+      "type": "coreclr",
+      "request": "launch",
+      "preLaunchTask": "build",
+      "program": "${workspaceFolder}/RequestManagement.API/bin/Debug/net8.0/RequestManagement.API.dll",
+      "args": [],
+      "cwd": "${workspaceFolder}/RequestManagement.API",
+      "stopAtEntry": false,
+      "serverReadyAction": {
+        "action": "openExternally",
+        "pattern": "\\bNow listening on:\\s+(https?://\\S+)"
+      },
+      "env": {
+        "ASPNETCORE_ENVIRONMENT": "Development"
+      }
+    }
+  ]
+}

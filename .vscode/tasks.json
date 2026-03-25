@@ -1,0 +1,23 @@
+// EN: Defines VS Code tasks. The "build" task runs "dotnet build" before launching the app (used by launch.json via preLaunchTask).
+// TR: VS Code görevlerini tanımlar. "build" görevi, uygulama başlatılmadan önce "dotnet build" komutunu çalıştırır (launch.json tarafından preLaunchTask ile tetiklenir).
+{
+  "version": "2.0.0",
+  "tasks": [
+    {
+      "label": "build",
+      "command": "dotnet",
+      "type": "shell",
+      "args": [
+        "build",
+        "${workspaceFolder}/RequestManagement.API/RequestManagement.API.csproj",
+        "--configuration",
+        "Debug"
+      ],
+      "problemMatcher": "$msCompile",
+      "group": {
+        "kind": "build",
+        "isDefault": true
+      }
+    }
+  ]
+}
